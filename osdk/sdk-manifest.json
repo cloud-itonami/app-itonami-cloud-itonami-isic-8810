@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-881-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic8810",
+  "ontologySha256": "30c6c453d412e03263f77abcdc999268db95b42cfe101f9f5404baae78cf87ee",
+  "ontologyMetadataSha256": "8149d3b78043a78f10d4c69fdc2e018798b2ec221e51e7a90bb6843b0aebf6c3",
+  "sdkTreeSha256": "3bd08c40b6a3222ac779986085a20ece96663aa0ee3938c5c518c619d2e777ae",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3387a4d33b1703bf73b9caa7f6a9ce2e03ca7ee7ce8a404f71844a35179bac69"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "519ce97cf7c8f93109a3213a84eb087e5846ac17dcb9f47677c16588280c56f3"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6e0fb356ca2160a027133468f529e93d94792fe66ff195867d2eac95bb0b03e8"
+    },
+    {
+      "path": "sdk/ontology/actions/closeCareRecipientCase.ts",
+      "sha256": "f99819fc80b5b366f847d94b06ceace96a8ea18f2d4edc31d825a4c5e03ef7e0"
+    },
+    {
+      "path": "sdk/ontology/actions/conductRegulatoryAssessment.ts",
+      "sha256": "1303f922e6a8149dd84310338ae4228af9b8fafb897c7f1aef7ad596bce0f931"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchCheckInVisit.ts",
+      "sha256": "7685ae28aadb60f0afe18bbe95ac7cacb3e5c1bf73153b8a78d974362e67d8a8"
+    },
+    {
+      "path": "sdk/ontology/actions/flagSafeguardingSignal.ts",
+      "sha256": "36ee758bfd9dda7a73a3b442d22d4e3b0b2383008f9393fc87e0d8f228fe888f"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCareRecipientCase.ts",
+      "sha256": "3eaf2b4c11ea01aa1745722f08b9153943fb065159070d7970c0436564111370"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "546633d14e9a29a3773ced51decdf7fd6851a84bd1b745d8ae043c8d1478f42d"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "97e098a3fbd0223be93aee06a5ad7dd449f5aca67bee289ed3fd1065b6a5da77"
+    },
+    {
+      "path": "sdk/ontology/objects/CareCoordinator.ts",
+      "sha256": "fb31e8b661ba6db6ab803a1f4ad140f52dc3849bccb19258b8cdc256a56b0429"
+    },
+    {
+      "path": "sdk/ontology/objects/CareRecipientCase.ts",
+      "sha256": "0058c7ec0b5b06945c263dc4b76f4658987eedb0a3ab6178870066bb63db5c20"
+    },
+    {
+      "path": "sdk/ontology/objects/CaseClosureRecord.ts",
+      "sha256": "1e76f8503199e0746bba96fb5970924e0b4bea6ad65b6d06fb61e40cb1fdeca6"
+    },
+    {
+      "path": "sdk/ontology/objects/CheckInVisit.ts",
+      "sha256": "69772bffe220f6ef1918a9c810e46e0ae578b5bd2cd4e0c1e186f08f9b5d447c"
+    },
+    {
+      "path": "sdk/ontology/objects/RegulatoryAssessment.ts",
+      "sha256": "9fed4bc9e1dc3337f8443e024073c0b8ec6ab501a17bbc5f67dc3f7e92efe49b"
+    },
+    {
+      "path": "sdk/ontology/objects/SafeguardingSignal.ts",
+      "sha256": "98dad68f03c5d972a080ddf3b2c2c36b8a6f4f310bb83f8e84e367e088f1fae7"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

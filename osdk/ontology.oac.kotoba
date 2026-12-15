@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-8810
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.communitycarecoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-8810")
+  (:iri-base "https://itonami.cloud/ns/community-care-coordination#")
+
+  (class :community-care-coordination/CareRecipientCase
+    (:extends [:kotoba/Resource])
+    (:implements [:community-care-coordination/DomainGovernedArtifact])
+    (:primary-key :community-care-coordination/entityId)
+    (:required [:community-care-coordination/entityId :community-care-coordination/recipientName :community-care-coordination/registrationDate :community-care-coordination/careLevel :community-care-coordination/isActive])
+    (:invariant "A case must have at least one assigned CareCoordinator before any CheckInVisit can be dispatched.")
+    (:meaning "central-entity"))
+
+  (class :community-care-coordination/SafeguardingSignal
+    (:extends [:kotoba/Resource])
+    (:implements [:community-care-coordination/DomainGovernedArtifact])
+    (:primary-key :community-care-coordination/entityId)
+    (:required [:community-care-coordination/entityId :community-care-coordination/severity :community-care-coordination/detectedAt :community-care-coordination/sourceChannel :community-care-coordination/resolved])
+    (:invariant "A case with a critical-severity unresolved SafeguardingSignal must have all CheckInVisits suspended until resolution.")
+    (:meaning "risk-monitor"))
+
+  (class :community-care-coordination/CheckInVisit
+    (:extends [:kotoba/Resource])
+    (:implements [:community-care-coordination/DomainGovernedArtifact])
+    (:primary-key :community-care-coordination/entityId)
+    (:required [:community-care-coordination/entityId :community-care-coordination/scheduledDate :community-care-coordination/completedDate :community-care-coordination/visitDurationMinutes :community-care-coordination/visitStatus])
+    (:invariant "A case cannot transition to closure unless its most recent RegulatoryAssessment has assessmentPassed equal to true.")
+    (:meaning "compliance-gate"))
+
+  (class :community-care-coordination/CareCoordinator
+    (:extends [:kotoba/Resource])
+    (:implements [:community-care-coordination/DomainGovernedArtifact])
+    (:primary-key :community-care-coordination/entityId)
+    (:required [:community-care-coordination/entityId :community-care-coordination/coordinatorName :community-care-coordination/certificationLevel :community-care-coordination/activeRegions :community-care-coordination/isOnDuty])
+    (:invariant "Visit duration must be a positive integer; a visit cannot be marked completed without a completedDate timestamp.")
+    (:meaning "operational-unit"))
+
+  (class :community-care-coordination/RegulatoryAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:community-care-coordination/DomainGovernedArtifact])
+    (:primary-key :community-care-coordination/entityId)
+    (:required [:community-care-coordination/entityId :community-care-coordination/assessmentDate :community-care-coordination/complianceScore :community-care-coordination/findingsCount :community-care-coordination/assessmentPassed])
+    (:invariant "A CaseClosureRecord can only be created for a CareRecipientCase where isActive is false.")
+    (:meaning "terminal-state"))
+
+  (class :community-care-coordination/CaseClosureRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:community-care-coordination/DomainGovernedArtifact])
+    (:primary-key :community-care-coordination/entityId)
+    (:required [:community-care-coordination/entityId :community-care-coordination/closureDate :community-care-coordination/closureReason :community-care-coordination/totalVisitsCompleted :community-care-coordination/followUpRequired])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A record documenting the formal closure of a care recipient case."))
+
+  (relation :community-care-coordination/caseHasSafeguardingSignal
+    (:from :community-care-coordination/CareRecipientCase)
+    (:to :community-care-coordination/SafeguardingSignal)
+    (:foreign-key :community-care-coordination/entityId))
+
+  (relation :community-care-coordination/caseHasCheckInVisits
+    (:from :community-care-coordination/CareRecipientCase)
+    (:to :community-care-coordination/CheckInVisit)
+    (:foreign-key :community-care-coordination/entityId))
+
+  (relation :community-care-coordination/coordinatorManagesCase
+    (:from :community-care-coordination/CareCoordinator)
+    (:to :community-care-coordination/CareRecipientCase)
+    (:foreign-key :community-care-coordination/entityId))
+
+  (relation :community-care-coordination/caseHasRegulatoryAssessment
+    (:from :community-care-coordination/CareRecipientCase)
+    (:to :community-care-coordination/RegulatoryAssessment)
+    (:foreign-key :community-care-coordination/entityId))
+
+  (relation :community-care-coordination/caseClosedByClosureRecord
+    (:from :community-care-coordination/CareRecipientCase)
+    (:to :community-care-coordination/CaseClosureRecord)
+    (:foreign-key :community-care-coordination/entityId))
+
+  (action :community-care-coordination/register-care-recipient-case
+    (:target :community-care-coordination/CareRecipientCase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new care recipient case record for intake under ISIC 8810 social work activities."))
+
+  (action :community-care-coordination/flag-safeguarding-signal
+    (:target :community-care-coordination/SafeguardingSignal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new safeguarding concern detected during care coordination activities."))
+
+  (action :community-care-coordination/dispatch-check-in-visit
+    (:target :community-care-coordination/CheckInVisit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Schedule and dispatch a home or community check-in visit for a care recipient."))
+
+  (action :community-care-coordination/conduct-regulatory-assessment
+    (:target :community-care-coordination/RegulatoryAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Perform a compliance and regulatory evaluation for an active care coordination case."))
+
+  (action :community-care-coordination/close-care-recipient-case
+    (:target :community-care-coordination/CaseClosureRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Formally close a care recipient case and generate a closure record with outcome summary."))
+
+)

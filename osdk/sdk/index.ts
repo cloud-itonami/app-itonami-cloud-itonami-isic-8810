@@ -1,22 +1,16 @@
-export {
-  closeCareRecipientCase,
-  conductRegulatoryAssessment,
-  dispatchCheckInVisit,
-  flagSafeguardingSignal,
-  registerCareRecipientCase,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CareCoordinator,
-  CareRecipientCase,
-  CaseClosureRecord,
-  CheckInVisit,
-  RegulatoryAssessment,
-  SafeguardingSignal,
+  RepositoryAnchor,
+  Isic8810ConceptNode,
+  Isic8810CrosswalkEdge,
+  Isic8810Receipt,
+  Isic8810SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

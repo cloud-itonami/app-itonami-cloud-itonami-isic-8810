@@ -1,5 +1,3 @@
-export { closeCareRecipientCase } from './actions/closeCareRecipientCase.js';
-export { conductRegulatoryAssessment } from './actions/conductRegulatoryAssessment.js';
-export { dispatchCheckInVisit } from './actions/dispatchCheckInVisit.js';
-export { flagSafeguardingSignal } from './actions/flagSafeguardingSignal.js';
-export { registerCareRecipientCase } from './actions/registerCareRecipientCase.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

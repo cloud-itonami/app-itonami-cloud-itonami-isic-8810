@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SafeguardingSignal } from './SafeguardingSignal.js';
-import type { CheckInVisit } from './CheckInVisit.js';
-import type { CareCoordinator } from './CareCoordinator.js';
-import type { RegulatoryAssessment } from './RegulatoryAssessment.js';
-import type { CaseClosureRecord } from './CaseClosureRecord.js';
+import type { Isic8810SchemeEntry } from './Isic8810SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace CareRecipientCase {
+export namespace Isic8810Receipt {
   export type PropertyKeys =
-    | 'careLevel'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'recipientName'
-    | 'registrationDate'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly checkInVisits: CheckInVisit.ObjectSet;
-    readonly closureRecord: CaseClosureRecord.ObjectSet;
-    readonly managingCoordinator: $SingleLinkAccessor<CareCoordinator>;
-    readonly regulatoryAssessments: RegulatoryAssessment.ObjectSet;
-    readonly safeguardingSignals: SafeguardingSignal.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic8810SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CareLevel'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly careLevel: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,12 +58,6 @@ export namespace CareRecipientCase {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -81,21 +70,39 @@ export namespace CareRecipientCase {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecipientName'
+     *   display name: 'ReceiptId'
      */
-    readonly recipientName: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -108,38 +115,44 @@ export namespace CareRecipientCase {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<CareRecipientCase, CareRecipientCase.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic8810Receipt, Isic8810Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareRecipientCase.Props = keyof CareRecipientCase.Props,
-  > = $Osdk.Instance<CareRecipientCase, OPTIONS, K>;
+    K extends keyof Isic8810Receipt.Props = keyof Isic8810Receipt.Props,
+  > = $Osdk.Instance<Isic8810Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof CareRecipientCase.Props = keyof CareRecipientCase.Props,
+    K extends keyof Isic8810Receipt.Props = keyof Isic8810Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface CareRecipientCase extends $ObjectTypeDefinition {
+export interface Isic8810Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'CareRecipientCase';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic8810Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: CareRecipientCase.ObjectSet;
-    props: CareRecipientCase.Props;
-    linksType: CareRecipientCase.Links;
-    strictProps: CareRecipientCase.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'CareRecipientCase';
-    description: 'A registered case for a person receiving community care coordination services under ISIC 8810.';
-    displayName: 'Care Recipient Case';
+    objectSet: Isic8810Receipt.ObjectSet;
+    props: Isic8810Receipt.Props;
+    linksType: Isic8810Receipt.Links;
+    strictProps: Isic8810Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic8810Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-8810.';
+    displayName: 'ISIC-8810 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -147,28 +160,24 @@ export interface CareRecipientCase extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checkInVisits: $ObjectMetadata.Link<CheckInVisit, true>;
-      closureRecord: $ObjectMetadata.Link<CaseClosureRecord, true>;
-      managingCoordinator: $ObjectMetadata.Link<CareCoordinator, false>;
-      regulatoryAssessments: $ObjectMetadata.Link<RegulatoryAssessment, true>;
-      safeguardingSignals: $ObjectMetadata.Link<SafeguardingSignal, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic8810SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CareLevel'
+       *   display name: 'CanonicalTargetId'
        */
-      careLevel: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,12 +193,6 @@ export interface CareRecipientCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -202,21 +205,39 @@ export interface CareRecipientCase extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecipientName'
+       *   display name: 'ReceiptId'
        */
-      recipientName: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -229,22 +250,28 @@ export interface CareRecipientCase extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.CareRecipientCase';
+    rid: 'ri.Isic8810Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const CareRecipientCase = {
+export const Isic8810Receipt = {
   type: 'object',
-  apiName: 'CareRecipientCase',
+  apiName: 'Isic8810Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.CareRecipientCase',
+    rid: 'ri.Isic8810Receipt',
   },
-} satisfies CareRecipientCase & { internalDoNotUseMetadata: { rid: string } } as CareRecipientCase;
+} satisfies Isic8810Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic8810Receipt;
